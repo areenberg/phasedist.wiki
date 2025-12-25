@@ -124,14 +124,14 @@ plot(type: str = "pdf") -> None
 ## Examples
 
 ```python
-#define parameters
+#Define parameters
 initdist = np.array([1.0,0.0])
 phgen = np.array([[-2.0,0.0],[0.0,-2.0]])
 
-#create distribution object
+#Create distribution object
 d = dist(initdist=initdist,phgen=phgen)
 
-#compute the mean
+#Compute the mean
 print(d.getmean())
 ```
 
@@ -139,11 +139,11 @@ print(d.getmean())
 
 Fit continuous or discrete-time phase-type (PH) distributions to observed data.
 
-This class provides an interface for estimating the parameters of continuous (CPH) or discrete (DPH) phase-type distributions using the Expectation-Maximization (EM) algorithm. Users may specify initial parameters, impose specific structural constraints (e.g., Coxian, hyper-exponential), and employ random initialization.
+This class provides an interface for estimating the parameters of continuous or discrete PH distributions using Expectation-Maximization (EM) algorithms. The `fit` class employs the EM algorithm from Bladt and Nielsen, p. 675 (2017) when the PH distribution is discrete, and the EM algorithm from Bladt and Nielsen, p. 678 (2017) when the PH distribution is continuous. Users may specify initial parameters, impose specific structural constraints (e.g., Coxian, hyper-exponential), and employ random initialization.
 
-The fitted distribution can be returned as a `dist` object that supports evaluation of densities, CDFs, quantiles, and random sampling (see the documentation of the `dist` class above).
+The fitted distribution can be returned as a `dist` object that supports evaluation of densities, CDFs, quantiles, and random sampling (see the documentation on the `dist` class above).
 
-Note: Input validation is performed automatically. If validation fails, the program execution terminates.
+Note: The constructor of the `fit` class invokes the EM algorithm when the object is created. Input validation is performed automatically. If validation fails, the program execution terminates.
 
 ```python
     fit(
@@ -188,11 +188,163 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 ## Methods
 
-More information coming soon.
+### `getinitdist`
+
+Returns the initial distribution.
+
+```python
+getinitdist() -> np.array
+```
+No arguments needed.
+
+### `getphasegen`
+
+Returns the phase-type generator.
+
+```python
+getphasegen() -> np.array
+```
+No arguments needed.
+
+### `getexitrates`
+
+Returns the exit rate vector.
+
+```python
+getexitrates() -> np.array
+```
+No arguments needed.
+
+### `getmean`
+
+Returns the mean.
+
+```python
+getmean() -> float
+```
+No arguments needed.
+
+### `getvar`
+
+Returns the variance.
+
+```python
+getvar() -> float
+```
+No arguments needed.
+
+### `getdensity`
+
+Returns the distribution's density.
+
+```python
+getdensity(x: float) -> float
+```
+
+* `x (float)`: The distribution's density will be computed at a value of x.
+
+### `getcumprob`
+
+Returns the cumulated probability, P(X<=x).
+
+```python
+getcumprob(x: float) -> float
+```
+
+* `x (float)`: The cumulated probability will be computed for the interval between 0 and x, i.e. P(X<=x).
+
+### `getquantile`
+
+Returns the x ensuring P(X<=x)=p, i.e. the quantile function of the PH distribution. The value of x is derived numerically, using the Newton-Raphson method, if the PH distribution is continuous.
+
+```python
+getquantile(p: float, tolerance: float = 1e-6) -> int | float
+```
+
+* `p (float)`: The cumulated probability.
+* `tolerance (float, default=1e-6)`: Tolerance for the Newton-Raphson method.
+
+### `getloglik`
+
+Returns the log-likelihood of the fitted PH model.
+
+```python
+getloglik() -> float
+```
+
+No arguments needed.
+
+### `getaic`
+
+Computes Akaike's Information Criterion (AIC).
+
+```python
+getaic() -> float
+```
+
+No arguments needed.
+
+### `getbic`
+
+Computes the Bayesian Information Criterion (BIC).
+
+```python
+getbic() -> float
+```
+
+No arguments needed.
+
+### `getdist`
+
+Returns the fitted PH distribution as a `dist` object. See the documentation of the `dist` class above.
+
+```python
+getdist() -> dist
+```
+
+No arguments needed.
+
+### `plot`
+
+Compares the empirical and fitted cumulative distribution functions in a graph.
+
+```python
+    plot(
+        confint: bool = True,
+        confidence: float = 0.95,
+        xlabel: str = "x",
+        ylabel: str = "CDF",
+        title: str = "Empirical and Fitted CDFs",
+        labelfitted: str = "Fitted CDF",
+        labelempirical: str = "Empirical CDF",
+    ) -> None
+```
+
+* `confint (bool, default=True)`: If `True`, includes confidence intervals for the empirical CDF. The confidence intervals are computed using the Wilson Score interval method.
+* `confidence (float, default=0.95)`: Confidence level for the intervals.
+* `xlabel (str, default="x")`: Label for the x-axis.
+* `ylabel (str, default="CDF")`: Label for the y-axis.
+* `title (str, default="Empirical and Fitted CDFs")`: Plot title.
+* `labelfitted (str, default="Fitted CDF")`: Legend label for the fitted CDF.
+* `labelempirical (str, default="Empirical CDF")`: Legend label for the empirical CDF.
 
 ## Examples
 
-More information coming soon.
+```python
+#Create array of observed data
+obs = np.array([1.48,1.13,0.66,0.61,0.88,1.10,0.14,2.12,1.73,0.98,1.48,1.97,2.56,1.58,1.27,2.77,1.42,0.46,1.93,2.50])
+
+#Fit a general PH distribution
+fit = ph.fit(obs=obs,
+             nphases=2,
+             dtype="general")
+
+#Check the fitted distribution
+fit.plot()
+
+#Store the fitted distribution in a dist object
+phdist = fit.getdist()
+```
 
 # `fitcph2dist`
 
