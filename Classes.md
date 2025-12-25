@@ -38,6 +38,49 @@ This class provides an interface for estimating the parameters of continuous (CP
 
 The fitted distribution can be returned as a `dist` object that supports evaluation of densities, CDFs, quantiles, and random sampling (see the documentation of the `dist` class above).
 
+Note: Input validation is performed automatically. If validation fails, the program execution terminates.
+
+```python
+    fit(
+        obs: np.array = None,
+        nphases: int = 2,
+        dtype: str = "general",
+        discrete: bool = False,
+        initdist: np.array = None,
+        initphgen: np.array = None,
+        initexitrates: np.array = None,
+        randominit: bool = True,
+        seed: int = None,
+        tolerance: float = 1e-6,
+        itermax: int = 1000000,
+        verbose: bool = False,
+    )
+```
+
+* `obs (np.array)`: Array containing the observed data.
+
+* `nphases (int, default=2)`: Number of phases in the PH distribution.
+
+* `dtype (str, default="general")`: Distribution type. Available types: General (`"general"`), Generalized Erlang (`"generlang"`), Hyperexponential (`"hyperexp"`), Coxian (`"coxian"`), Generalized Coxian (`"gencoxian"`), Custom structure (`"custom"`). The custom structure is specificed by using the `initdist`, `initphgen`, and `initexitrates` arguments. Specify the custom structure by setting non-zero elements to `1`, and elements that should remain zero to `0`. Random starting values will be generated for the custom structure by setting the argument `randominit=True`. If `randominit=False`, the values provided by the `initdist`, `initphgen`, and `initexitrates` arguments need to be feasible.
+
+* `discrete (bool, default=False)`: Whether a discrete PH distribution should be fitted.
+
+* `initdist (np.array, optional)`: Initial distribution vector for custom structure or initialization.
+
+* `initphgen (np.array, optional)`: Initial phase-type generator matrix for custom structure or initialization.
+
+* `initexitrates (np.array, optional)`: Initial exit rate vector for custom structure or initialization.
+
+* `randominit (bool, default=True)`: Whether to use random initialization instead of provided initial parameters. If `False`, the program will use the initial parameters provided by the `initdist`, `initphgen`, and `initexitrates` arguments, in which case, the provided parameters needs to be feasible.  
+
+* `seed (int, optional)`: Random seed.
+
+* `tolerance (float, default=1e-6)`: Convergence tolerance for the EM algorithm. Evaluates convergence based on the log-likelihood.
+
+* `itermax (int, default=1000000)`: Maximum number of iterations. Note that the algorithm can run a pre-specified fixed number of iterations by setting `tolerance=0` and `itermax` equal to the target number of iterations.
+
+* `verbose (bool, default=False)`: If True, prints progress output during fitting.
+
 ## Methods
 
 [More information goes here]
