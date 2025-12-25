@@ -25,10 +25,7 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 ## Methods
 
-[More information goes here]
-
-
-
+More information coming soon.
 
 # `fit`
 
@@ -83,8 +80,7 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 ## Methods
 
-[More information goes here]
-
+More information coming soon.
 
 # `fitcph2dist`
 
@@ -133,4 +129,4 @@ Approximate a non-PH distribution (with a continuous density) using a continuous
 
 ## Methods
 
-[More information coming soon]
+More information coming soon.
