@@ -88,7 +88,7 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 # `fitcph2dist`
 
-Fit a continuous phase-type distribution to a distribution with a continuous density using and EM algorithm.
+Approximate a non-PH distribution (with a continuous density) using a continuous PH distibution and the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
 
 ```python
     fitcph2dist(
