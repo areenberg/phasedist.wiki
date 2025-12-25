@@ -71,7 +71,7 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 * `initexitrates (np.array, optional)`: Initial exit rate vector for custom structure or initialization.
 
-* `randominit (bool, default=True)`: Whether to use random initialization instead of provided initial parameters. If `False`, the program will use the initial parameters provided by the `initdist`, `initphgen`, and `initexitrates` arguments, in which case, the provided parameters needs to be feasible.  
+* `randominit (bool, default=True)`: Whether to use random initialization instead of provided initial parameters. If `False`, the program will use the initial parameters provided by the `initdist`, `initphgen`, and `initexitrates` arguments, in which case, the provided parameters need to be feasible.  
 
 * `seed (int, optional)`: Random seed.
 
@@ -90,6 +90,47 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 Fit a continuous phase-type distribution to a distribution with a continuous density using and EM algorithm.
 
+```python
+    fitcph2dist(
+        nphases: int = 2,
+        dtype: str = "general",
+        initdist: np.array = None,
+        initphgen: np.array = None,
+        initexitrates: np.array = None,
+        randominit: bool = True,
+        seed: int = None,
+        tolerance: float = 1e-3,
+        truncation: float = 0.99,
+        steps: int = 50,
+        itermax: int = 1000000000,
+        verbose: bool = False,
+    )
+```
+
+* `nphases (int)`: Number of phases.
+
+* `dtype (str)`: Type of the fitted PH distribution (not the approximated distribution). Available types: General (`"general"`), Generalized Erlang (`"generlang"`), Hyperexponential (`"hyperexp"`), Coxian (`"coxian"`), Generalized Coxian (`"gencoxian"`), Custom structure (`"custom"`). The custom structure is specificed by using the `initdist`, `initphgen`, and `initexitrates` arguments. Specify the custom structure by setting non-zero elements to `1`, and elements that should remain zero to `0`. Random starting values will be generated for the custom structure by setting the argument `randominit=True`. If `randominit=False`, the values provided by the `initdist`, `initphgen`, and `initexitrates` arguments need to be feasible.
+            
+* `initdist (np.array)`: Initial distribution vector.
+
+* `initphgen (np.array)`: Initial PH generator matrix.
+
+* `initexitrates (np.array)`: Initial exit rate vector.
+
+* `randominit (bool)`: If `True`, will randomly initialize parameters. If `False`, the program will use the initial parameters provided by the `initdist`, `initphgen`, and `initexitrates` arguments, in which case, the provided parameters need to be feasible.
+
+* `seed (int)`: Random seed.
+
+* `tolerance (float)`: Convergence tolerance.
+
+* `truncation (float)`: Truncation level.
+
+* `steps (int)`: Number of integration steps.
+
+* `itermax (int)`: Maximum number of iterations.
+
+* `verbose (bool)`: If True, prints progress output during fitting.
+
 ## Methods
 
-[More information goes here]
+[More information coming soon]
