@@ -29,18 +29,111 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 Returns the initial distribution.
 
-```
+```python
 getinitdist() -> np.array
 ```
 No arguments needed.
 
+### `getphasegen`
 
+Returns the phase-type generator.
 
+```python
+getphasegen() -> np.array
+```
+No arguments needed.
 
+### `getexitrates`
+
+Returns the exit rate vector.
+
+```python
+getexitrates() -> np.array
+```
+No arguments needed.
+
+### `getmean`
+
+Returns the mean.
+
+```python
+getmean() -> float
+```
+No arguments needed.
+
+### `getvar`
+
+Returns the variance.
+
+```python
+getvar() -> float
+```
+No arguments needed.
+
+### `getdensity`
+
+Returns the distribution's density.
+
+```python
+getdensity(x: float) -> float
+```
+
+* `x (float)`: The distribution's density will be computed at a value of x.
+
+### `getcumprob`
+
+Returns the cumulated probability, P(X<=x).
+
+```python
+getcumprob(x: float) -> float
+```
+
+* `x (float)`: The cumulated probability will be computed for the interval between 0 and x, i.e. P(X<=x).
+
+### `getquantile`
+
+Returns the x ensuring P(X<=x)=p, i.e. the quantile function of the PH distribution. The value of x is derived numerically, using the Newton-Raphson method, if the PH distribution is continuous.
+
+```python
+getquantile(p: float, tolerance: float = 1e-9) -> int | float
+```
+
+* `p (float)`: The cumulated probability.
+* `tolerance (float, default=1e-9)`: Tolerance for the Newton-Raphson method.
+
+### `getrandom`
+
+Samples a pseudo-random number from the PH distribution.
+
+```python
+getrandom(size: int = 1) -> int | float
+```
+
+* `size (int, default=1)`: The sample size.
+
+### `plot`
+
+Plots the density or cumulated distribution function.
+
+```python
+plot(type: str = "pdf") -> None
+```
+
+* `type (str, default="pdf")`: The plotted function. Available types: PDF (`"pdf"`) and CDF (`"cdf"`).
 
 ## Examples
 
-More information coming soon.
+```python
+#define parameters
+initdist = np.array([1.0,0.0])
+phgen = np.array([[-2.0,0.0],[0.0,-2.0]])
+
+#create distribution object
+d = dist(initdist=initdist,phgen=phgen)
+
+#compute the mean
+print(d.getmean())
+```
 
 # `fit`
 
