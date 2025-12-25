@@ -27,6 +27,10 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 More information coming soon.
 
+## Examples
+
+More information coming soon.
+
 # `fit`
 
 Fit continuous or discrete-time phase-type (PH) distributions to observed data.
@@ -82,6 +86,10 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 More information coming soon.
 
+## Examples
+
+More information coming soon.
+
 # `fitcph2dist`
 
 Approximate a non-PH distribution (with a continuous density) using a continuous PH distibution and the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
@@ -128,5 +136,9 @@ Approximate a non-PH distribution (with a continuous density) using a continuous
 * `verbose (bool)`: If True, prints progress output during fitting.
 
 ## Methods
+
+More information coming soon.
+
+## Examples
 
 More information coming soon.
