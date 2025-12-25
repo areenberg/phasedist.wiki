@@ -121,7 +121,7 @@ plot(type: str = "pdf") -> None
 
 * `type (str, default="pdf")`: The plotted function. Available types: PDF (`"pdf"`) and CDF (`"cdf"`).
 
-## Examples
+## Example
 
 ```python
 #Define parameters
@@ -328,7 +328,7 @@ Compares the empirical and fitted cumulative distribution functions in a graph.
 * `labelfitted (str, default="Fitted CDF")`: Legend label for the fitted CDF.
 * `labelempirical (str, default="Empirical CDF")`: Legend label for the empirical CDF.
 
-## Examples
+## Example
 
 ```python
 #Create array of observed data
@@ -393,8 +393,210 @@ Approximate a non-PH distribution (with a continuous density) using a continuous
 
 ## Methods
 
-More information coming soon.
+### `lognorm`
 
-## Examples
+Configures approximation to a log-normal distribution.
 
-More information coming soon.
+```python
+lognorm(mu: float = None, sigma: float = None, mean: float = None, var: float = None) -> None
+```
+
+* `mu (float)`: Mean of the underlying normal distribution.
+* `sigma (float)`: Standard deviation of the underlying normal distribution.
+* `mean (float)`: Mean of the log-normal distribution.
+* `var (float)`: Variance of the log-normal distribution.
+
+### `norm`
+
+Configures approximation to a truncated normal distribution.
+
+```python
+norm(mu: float = None, sigma: float = None) -> None
+```
+
+* `mu (float)`: Mean of the normal distribution.
+* `sigma (float)`: Standard deviation of the normal distribution.
+
+### `gamma`
+
+Configures approximation to a gamma distribution.
+
+```python
+gamma(shape: float = None, scale: float = None, rate: float = None) -> None
+```
+
+* `shape (float)`: Shape parameter.
+* `scale (float)`: Scale parameter.
+* `rate (float)`: Rate parameter.
+
+### `chisq`
+
+Configures approximation to a chi-squared distribution.
+
+```python
+chisq(df: int = None) -> None
+```
+
+* `df (int)`: Degrees of freedom.
+
+### `weibull`
+
+Configures approximation to the Weibull distribution.
+
+```python
+weibull(shape: float = None, scale: float = None) -> None
+```
+
+* `shape (float)`: Shape parameter.
+* `scale (float)`: Scale parameter.
+
+### `phasedist`
+
+Configures approximation to another phase-type distribution.
+
+```python
+phasedist(initdist: np.array, phgen: np.array) -> None
+```
+
+* `initdist (np.array)`: Initial distribution vector.
+* `phgen (np.array)`: PH generator matrix.
+
+### `percentiles`
+
+Configures approximation using (empirical) cumulative probabilities.
+
+```python
+percentiles(cumprobs: np.array = None, x: np.array = None) -> None
+```
+
+* `cumprobs (np.array)`: Cumulative probabilities.
+* `x (np.array)`: Corresponding values.
+
+### `fit`
+
+Fits the PH distribution using the EM algorithm and returns a status code of `0` if successful; otherwise returns a status code of `1`. The `fit` method uses the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
+
+```python
+fit() -> int
+```
+
+No arguments needed.
+
+### `plot`
+
+Plots the fitted distribution and target distribution.
+
+```python
+plot() -> None
+```
+
+No arguments needed.
+
+### `getinitdist`
+
+Returns the initial distribution.
+
+```python
+getinitdist() -> np.array
+```
+No arguments needed.
+
+### `getphasegen`
+
+Returns the phase-type generator.
+
+```python
+getphasegen() -> np.array
+```
+No arguments needed.
+
+### `getexitrates`
+
+Returns the exit rate vector.
+
+```python
+getexitrates() -> np.array
+```
+No arguments needed.
+
+### `getmean`
+
+Returns the mean.
+
+```python
+getmean() -> float
+```
+No arguments needed.
+
+### `getvar`
+
+Returns the variance.
+
+```python
+getvar() -> float
+```
+No arguments needed.
+
+### `getdensity`
+
+Returns the distribution's density.
+
+```python
+getdensity(x: float) -> float
+```
+
+* `x (float)`: The distribution's density will be computed at a value of x.
+
+### `getcumprob`
+
+Returns the cumulated probability, P(X<=x).
+
+```python
+getcumprob(x: float) -> float
+```
+
+* `x (float)`: The cumulated probability will be computed for the interval between 0 and x, i.e. P(X<=x).
+
+### `getquantile`
+
+Returns the x ensuring P(X<=x)=p, i.e. the quantile function of the PH distribution. The value of x is derived numerically using the Newton-Raphson method.
+
+```python
+getquantile(p: float, tolerance: float = 1e-9) -> float
+```
+
+* `p (float)`: The cumulated probability.
+* `tolerance (float, default=1e-9)`: Tolerance for the Newton-Raphson method.
+
+### `getdist`
+
+Returns the fitted PH distribution as a `dist` object. See the documentation of the `dist` class above.
+
+```python
+getdist() -> dist
+```
+
+No arguments needed.
+
+## Example
+
+```python
+#Create setup for a Coxian distribution containing 6 phases  
+fitter = fitcph2dist(nphases = 6,dtype = "coxian")
+
+#Set the target distribution
+fitter.chisq(df = 3)
+
+#Fit the PH distribution
+fitter.fit()
+
+#Compare the fitted distribution to the target distribution
+fitter.plot()
+
+#Get the fitted distribution
+dist = fitter.getdist()
+```
+
+# References
+
+Bladt, M., & Nielsen, B. F. (2017). Matrix-Exponential Distributions in Applied Probability. Springer. https://doi.org/10.1007/978-1-4939-7049-0
