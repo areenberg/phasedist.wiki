@@ -1,4 +1,4 @@
-PhaseDist contains the following public classes which are available upon invokation of `import phasedist` in Python.
+PhaseDist contains the following public classes which are all available upon import of PhaseDist.
 
 # `dist`
 
