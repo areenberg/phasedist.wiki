@@ -2,7 +2,7 @@
 <img src="https://github.com/areenberg/phasedist/blob/main/images/PhaseDist_logo.png" width="300">
 </h1><br>
 
-PhaseDist (`phasedist`) is a Python package for fitting continuous and discrete phase-type (PH) distributions. This wiki includes the documentation of PhaseDist, including installation instructions and requirements of the package.
+PhaseDist (`phasedist`) is a Python package for fitting continuous and discrete phase-type (PH) distributions. This wiki includes the documentation of PhaseDist, including installation instructions and requirements.
 
 # Overview
 
