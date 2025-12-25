@@ -25,7 +25,18 @@ Note: Input validation is performed automatically. If validation fails, the prog
 
 ## Methods
 
-More information coming soon.
+### `getinitdist`
+
+Returns the initial distribution.
+
+```
+getinitdist() -> np.array
+```
+No arguments needed.
+
+
+
+
 
 ## Examples
 
