@@ -463,7 +463,7 @@ phasedist(initdist: np.array, phgen: np.array) -> None
 
 ### `percentiles`
 
-Configures approximation using (empirical) cumulative probabilities.
+Configures approximation to (empirical) cumulative probabilities.
 
 ```python
 percentiles(cumprobs: np.array = None, x: np.array = None) -> None
