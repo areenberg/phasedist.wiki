@@ -348,7 +348,7 @@ phdist = fit.getdist()
 
 # `fitcph2dist`
 
-Approximate a non-PH distribution (with a continuous density) using a continuous PH distibution and the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
+Approximate another distribution using a continuous PH distribution with the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
 
 ```python
     fitcph2dist(
