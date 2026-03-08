@@ -328,7 +328,7 @@ Compares the empirical and fitted cumulative distribution functions in a graph.
 * `title (str, default="Empirical and Fitted CDFs")`: Plot title.
 * `labelfitted (str, default="Fitted CDF")`: Legend label for the fitted CDF.
 * `labelempirical (str, default="Empirical CDF")`: Legend label for the empirical CDF.
-* `filename (str = "CDFcheck.png")`: Filename of the saved graph.
+* `filename (str, default="CDFcheck.png")`: Filename of the saved graph.
 
 ## Example
 
@@ -492,7 +492,7 @@ Plots the fitted distribution and target distribution.
 plot(filename: str = "compare.png") -> None
 ```
 
-* `filename (str, default: "compare.png")`: Filename of the saved graph.
+* `filename (str, default="compare.png")`: Filename of the saved graph.
 
 ### `getinitdist`
 
