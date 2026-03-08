@@ -489,10 +489,10 @@ No arguments needed.
 Plots the fitted distribution and target distribution.
 
 ```python
-plot() -> None
+plot(filename: str = "compare.png") -> None
 ```
 
-No arguments needed.
+* `filename (str, default: "compare.png")`: Filename of the saved graph.
 
 ### `getinitdist`
 
