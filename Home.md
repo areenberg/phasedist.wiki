@@ -24,10 +24,10 @@ pip install phasedist
 
 PhaseDist depends on the following packages which will be automatically installed upon installation of PhaseDist using `pip`.
 
-* NumPy (>= 1.24.2)
-* SciPy (>= 1.10.1)
-* MatPlotLib (>= 3.7.2)
-* StatsModels (>= 0.14.4)
+* NumPy
+* SciPy
+* MatPlotLib
+* StatsModels
 
 # Requirements
 
