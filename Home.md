@@ -32,7 +32,6 @@ PhaseDist depends on the following packages which will be automatically installe
 # Requirements
 
 * Operating system: OS independent.
-* PhaseDist has been tested on Ubuntu 22.04.5 LTS.
 
 # References
 
