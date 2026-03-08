@@ -116,10 +116,11 @@ getrandom(size: int = 1) -> int | float
 Plots the density or cumulated distribution function.
 
 ```python
-plot(type: str = "pdf") -> None
+plot(type: str = "pdf",filename: str = "dist.png") -> None
 ```
 
 * `type (str, default="pdf")`: The plotted function. Available types: PDF (`"pdf"`) and CDF (`"cdf"`).
+* `filename (str, default="dist.png")`: Filename of the saved graph.
 
 ## Example
 
