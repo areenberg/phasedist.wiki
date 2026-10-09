@@ -70,6 +70,51 @@ getvar() -> float
 ```
 No arguments needed.
 
+### `getexitprob`
+
+Returns the exit-phase probabilities. The i'th element is the probability that the process is absorbed from phase i. The elements sum to one.
+
+```python
+getexitprob() -> np.array
+```
+No arguments needed.
+
+### `getexitprobmatrix`
+
+Returns the matrix of exit-phase probabilities conditional on the starting phase. Element i,j is the probability that the process is absorbed from phase j given that it starts in phase i. Each row sums to one.
+
+```python
+getexitprobmatrix() -> np.array
+```
+No arguments needed.
+
+### `getphasetime`
+
+Returns the expected time spent in each phase. The i'th element is the expected time the process spends in phase i before absorption, measured in steps if the distribution is discrete. The elements sum to the mean of the distribution.
+
+```python
+getphasetime() -> np.array
+```
+No arguments needed.
+
+### `getphasetimematrix`
+
+Returns the matrix of expected phase times conditional on the starting phase, also known as the Green matrix. Element i,j is the expected time the process spends in phase j given that it starts in phase i, which in the discrete case is also the expected number of visits to phase j. Each row sums to the expected time until absorption from the phase starting the row.
+
+```python
+getphasetimematrix() -> np.array
+```
+No arguments needed.
+
+### `getembeddedchain`
+
+Returns the parameters of the embedded Markov chain of a continuous PH distribution, as the tuple (initial distribution, phase-type generator, exit-rate vector). Returns `None` if the distribution is discrete, which has no embedded chain, or if a phase has no rate out of it.
+
+```python
+getembeddedchain() -> tuple
+```
+No arguments needed.
+
 ### `getdensity`
 
 Returns the distribution's density.
@@ -106,10 +151,20 @@ getquantile(p: float, tolerance: float = 1e-9) -> int | float
 Samples a pseudo-random number from the PH distribution.
 
 ```python
-getrandom(size: int = 1) -> int | float
+getrandom(size: int = 1, method: str = "direct") -> int | float
 ```
 
 * `size (int, default=1)`: The sample size.
+* `method (str, default="direct")`: The sampling method. Simulating every transition of the underlying Markov process (`"direct"`), or inverting the quantile function (`"quantile"`). Only `"direct"` is available for a discrete PH distribution.
+
+### `countParameters`
+
+Counts the number of independent model parameters. A phase contributes one parameter for every transition it can make, counting the transition to absorption, minus one because the transitions of a phase are constrained to each other. The initial distribution contributes one parameter for every phase the process can start in, minus one for the same reason.
+
+```python
+countParameters() -> int
+```
+No arguments needed.
 
 ### `plot`
 
@@ -140,11 +195,11 @@ print(d.getmean())
 
 Fit continuous or discrete-time phase-type (PH) distributions to observed data.
 
-This class provides an interface for estimating the parameters of continuous or discrete PH distributions using Expectation-Maximization (EM) algorithms. The `fit` class employs the EM algorithm from Bladt and Nielsen, p. 675 (2017) when the PH distribution is discrete, and the EM algorithm from Bladt and Nielsen, p. 678 (2017) when the PH distribution is continuous. Users may specify initial parameters, impose specific structural constraints (e.g., Coxian, hyper-exponential), and employ random initialization.
+This class provides an interface for estimating the parameters of continuous or discrete PH distributions using Expectation-Maximization (EM) algorithms. The `fit` class employs the EM algorithm from Bladt and Nielsen, p. 675 (2017) when the PH distribution is discrete, and the EM algorithm from Bladt and Nielsen, p. 678 (2017) when the PH distribution is continuous. Convergence is assessed by Aitken acceleration, see McLachlan and Krishnan (2008), Section 4.9. Users may specify initial parameters, employ random initialization, and impose special case distributions (e.g. Coxian).
 
 The fitted distribution can be returned as a `dist` object that supports evaluation of densities, CDFs, quantiles, and random sampling (see the documentation on the `dist` class above).
 
-Note: The constructor of the `fit` class invokes the EM algorithm when the object is created. Input validation is performed automatically. If validation fails, the program execution terminates.
+Note: The constructor of the `fit` class invokes the EM algorithm when the object is created. Input validation is performed automatically. If validation fails, the program terminates.
 
 ```python
     fit(
@@ -158,8 +213,10 @@ Note: The constructor of the `fit` class invokes the EM algorithm when the objec
         randominit: bool = True,
         seed: int = None,
         tolerance: float = 1e-6,
-        itermax: int = 1000000,
+        itermax: int = 100000,
+        fixediter: int = None,
         verbose: bool = False,
+        censoring: np.array = None,
     )
 ```
 
@@ -183,9 +240,13 @@ Note: The constructor of the `fit` class invokes the EM algorithm when the objec
 
 * `tolerance (float, default=1e-6)`: Convergence tolerance for the EM algorithm. Evaluates convergence based on the log-likelihood.
 
-* `itermax (int, default=1000000)`: Maximum number of iterations. Note that the algorithm can run a pre-specified fixed number of iterations by setting `tolerance=0` and `itermax` equal to the target number of iterations.
+* `itermax (int, default=100000)`: Maximum number of iterations. A warning is issued if the algorithm stops here rather than converging.
+
+* `fixediter (int, optional)`: Run the EM algorithm for a fixed number of iterations, ignoring `tolerance` and `itermax`. Useful for inspecting the fit at a given stage of the algorithm.
 
 * `verbose (bool, default=False)`: If True, prints progress output during fitting.
+
+* `censoring (np.array, optional)`: An array of dimension (number of observations x 2) marking how each observation is censored. A row of `[nan,nan]` is an uncensored observation, `[nan,t]` is right-censored at t, `[s,nan]` is left-censored at s, and `[s,t]` is interval-censored between s and t. The value held in `obs` is ignored for a censored observation.
 
 ## Methods
 
@@ -309,9 +370,11 @@ No arguments needed.
 
 Compares the empirical and fitted cumulative distribution functions in a graph.
 
+If any observation is censored, the empirical CDF is left out, the values held in `obs` being placeholders rather than data. Only the fitted CDF is then drawn, over the range spanned by the uncensored observations and the censoring limits, and a warning says so.
+
 ```python
     plot(
-        confint: bool = True,
+        confint: bool = False,
         confidence: float = 0.95,
         xlabel: str = "x",
         ylabel: str = "CDF",
@@ -322,7 +385,7 @@ Compares the empirical and fitted cumulative distribution functions in a graph.
     ) -> None
 ```
 
-* `confint (bool, default=True)`: If `True`, includes confidence intervals for the empirical CDF. The confidence intervals are computed using the Wilson Score interval method.
+* `confint (bool, default=False)`: If `True`, includes confidence intervals for the empirical CDF. The confidence intervals are computed using the Clopper-Pearson method.
 * `confidence (float, default=0.95)`: Confidence level for the intervals.
 * `xlabel (str, default="x")`: Label for the x-axis.
 * `ylabel (str, default="CDF")`: Label for the y-axis.
@@ -353,6 +416,8 @@ phdist = fit.getdist()
 
 Approximate another distribution using a continuous PH distribution with the EM algorithm described in Bladt and Nielsen, p. 681 (2017).
 
+The target distribution is discretised onto a grid, and the expectation step is evaluated in closed form by the block identity of Van Loan (1978). Convergence is assessed by Aitken acceleration, see McLachlan and Krishnan (2008), Section 4.9, and the algorithm itself is accelerated by SQUAREM, see Varadhan and Roland (2008).
+
 ```python
     fitcph2dist(
         nphases: int = 2,
@@ -362,10 +427,12 @@ Approximate another distribution using a continuous PH distribution with the EM 
         initexitrates: np.array = None,
         randominit: bool = True,
         seed: int = None,
-        tolerance: float = 1e-3,
+        tolerance: float = 1e-5,
         truncation: float = 0.99,
         steps: int = 50,
-        itermax: int = 1000000000,
+        itermax: int = 100000,
+        accelerate: bool = True,
+        restarts: int = 3,
         verbose: bool = False,
     )
 ```
@@ -384,13 +451,17 @@ Approximate another distribution using a continuous PH distribution with the EM 
 
 * `seed (int)`: Random seed.
 
-* `tolerance (float)`: Convergence tolerance.
+* `tolerance (float, default=1e-5)`: Convergence tolerance. The algorithm stops when the Aitken-accelerated estimate of the remaining gain in log-likelihood falls below the tolerance.
 
-* `truncation (float)`: Truncation level.
+* `truncation (float)`: Truncation level. The target distribution is discretised over the interval holding this share of its probability mass.
 
-* `steps (int)`: Number of integration steps.
+* `steps (int)`: Number of cells the truncated target is discretised into.
 
-* `itermax (int)`: Maximum number of iterations.
+* `itermax (int, default=100000)`: Maximum number of iterations. A warning is issued if the algorithm stops here rather than converging.
+
+* `accelerate (bool, default=True)`: Whether to accelerate the EM algorithm by SQUAREM. The accelerated algorithm reaches the same optimum in fewer iterations, and falls back to a plain EM step whenever an accelerated step would not improve the log-likelihood.
+
+* `restarts (int, default=3)`: Number of random starting points to screen before the best of them is fitted properly. The EM algorithm converges to a local optimum, so screening several starts makes a poor one less costly. Ignored when a starting point is supplied, i.e. when `randominit=False`.
 
 * `verbose (bool)`: If True, prints progress output during fitting.
 
@@ -398,7 +469,7 @@ Approximate another distribution using a continuous PH distribution with the EM 
 
 ### `lognorm`
 
-Configures approximation to a log-normal distribution.
+Sets target distribution to a log-normal distribution.
 
 ```python
 lognorm(mu: float = None, sigma: float = None, mean: float = None, var: float = None) -> None
@@ -411,7 +482,7 @@ lognorm(mu: float = None, sigma: float = None, mean: float = None, var: float = 
 
 ### `norm`
 
-Configures approximation to a truncated normal distribution.
+Sets target distribution to a truncated normal distribution.
 
 ```python
 norm(mu: float = None, sigma: float = None) -> None
@@ -422,7 +493,7 @@ norm(mu: float = None, sigma: float = None) -> None
 
 ### `gamma`
 
-Configures approximation to a gamma distribution.
+Sets target distribution to a gamma distribution.
 
 ```python
 gamma(shape: float = None, scale: float = None, rate: float = None) -> None
@@ -434,7 +505,7 @@ gamma(shape: float = None, scale: float = None, rate: float = None) -> None
 
 ### `chisq`
 
-Configures approximation to a chi-squared distribution.
+Sets target distribution to a chi-squared distribution.
 
 ```python
 chisq(df: int = None) -> None
@@ -444,7 +515,7 @@ chisq(df: int = None) -> None
 
 ### `weibull`
 
-Configures approximation to the Weibull distribution.
+Sets target distribution to the Weibull distribution.
 
 ```python
 weibull(shape: float = None, scale: float = None) -> None
@@ -455,7 +526,7 @@ weibull(shape: float = None, scale: float = None) -> None
 
 ### `phasedist`
 
-Configures approximation to another phase-type distribution.
+Sets target distribution to another phase-type distribution.
 
 ```python
 phasedist(initdist: np.array, phgen: np.array) -> None
@@ -466,7 +537,7 @@ phasedist(initdist: np.array, phgen: np.array) -> None
 
 ### `percentiles`
 
-Configures approximation to (empirical) cumulative probabilities.
+Uses (empirical) cumulative probabilities as the target distribution.
 
 ```python
 percentiles(cumprobs: np.array = None, x: np.array = None) -> None
@@ -603,3 +674,9 @@ dist = fitter.getdist()
 # References
 
 Bladt, M., & Nielsen, B. F. (2017). Matrix-Exponential Distributions in Applied Probability. Springer. https://doi.org/10.1007/978-1-4939-7049-0
+
+McLachlan, G. J., & Krishnan, T. (2008). The EM Algorithm and Extensions (2nd ed.). Wiley. https://doi.org/10.1002/9780470191613
+
+Van Loan, C. (1978). Computing integrals involving the matrix exponential. IEEE Transactions on Automatic Control, 23(3), 395-404. https://doi.org/10.1109/TAC.1978.1101743
+
+Varadhan, R., & Roland, C. (2008). Simple and Globally Convergent Methods for Accelerating the Convergence of Any EM Algorithm. Scandinavian Journal of Statistics, 35(2), 335-353. https://doi.org/10.1111/j.1467-9469.2007.00585.x
