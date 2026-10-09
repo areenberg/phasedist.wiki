@@ -7,6 +7,8 @@ PhaseDist (`phasedist`) is a Python package for fitting continuous and discrete 
 # Overview
 
 * Fit discrete and continuous phase-type distributions using the Expectation-Maximization (EM) algorithms described in Bladt and Nielsen, p. 675 and 678 (2017).
+* Fit to uncensored and censored observations.
+* Impose a special case on the fitted distribution, such as Coxian, generalized Erlang, or hyper-exponential.
 * Use built-in methods to compare the fitted PH distribution to the observed data.
 * Evaluate metrics of the fitted PH distribution, such as the mean, density, quantile function, and more.
 * Simulate observations from a PH distribution.
@@ -27,11 +29,17 @@ PhaseDist depends on the following packages which will be automatically installe
 * NumPy
 * SciPy
 * MatPlotLib
-* StatsModels
+
+Running the test suite additionally requires StatsModels, which is installed with:
+
+```
+pip install phasedist[test]
+```
 
 # Requirements
 
-* Operating system: OS independent.
+* Python: 3.10 or later.
+* Operating system: OS independent. Every release is tested on Linux, macOS, and Windows.
 
 # References
 
