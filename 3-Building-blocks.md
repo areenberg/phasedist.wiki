@@ -1,4 +1,4 @@
-PhaseDist contains the following building blocks, which are all available upon import of PhaseDist. The building blocks are the individual steps that the main classes are assembled from (see the documentation on the [main classes](Main-classes)). Use them to build an estimation procedure of your own, for instance an EM algorithm with a modified M-step, or to generate random phase-type distributions for a simulation study.
+PhaseDist contains the following building blocks, which are all available upon import of PhaseDist. The building blocks are the individual steps that the main classes are assembled from (see the documentation on the [main classes](2-Main-classes)). Use them to build an estimation procedure of your own, for instance an EM algorithm with a modified M-step, or to generate random phase-type distributions for a simulation study.
 
 # `ecph`
 
