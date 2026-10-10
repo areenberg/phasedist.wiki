@@ -1,6 +1,6 @@
 PhaseDist contains the following main classes, which are all available upon import of PhaseDist. The main classes fit and evaluate phase-type distributions, and cover most work with PhaseDist.
 
-The individual steps that the main classes are assembled from, such as the E-step and the M-step of the EM algorithm, are documented separately under [building blocks](3 Building-blocks).
+The individual steps that the main classes are assembled from, such as the E-step and the M-step of the EM algorithm, are documented separately under [building blocks](3-Building-blocks).
 
 # `dist`
 
