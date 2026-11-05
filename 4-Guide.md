@@ -9,7 +9,7 @@ import numpy as np
 
 The examples set the `seed` argument so that they reproduce exactly.
 
-# Fitting uncensored data
+# Fitting uncensored data (`fit`)
 
 The data used in this and the following example are the survival times, in days, of 69 patients after heart transplant surgery, reported by Miller (1976). The study ended while 24 of the patients were still alive, so their survival times are not known, only that they exceeded the time each patient had been observed for.
 
@@ -47,7 +47,7 @@ Compare the fit to the data with the `plot` method, which writes the empirical a
 fit.plot(filename="transplant.png")
 ```
 
-# Fitting censored data
+# Fitting censored data (`fit`)
 
 Omitting the 24 censored patients left out the information that the patient’s survival time exceeded the period over which that patient was observed. Observations of this kind are so-called *right-censored*.
 
